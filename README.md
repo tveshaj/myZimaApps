@@ -7,8 +7,14 @@ Personal ZimaOS v2-compatible Docker App Store for keeping self-hosted apps up t
 Once the `Release Store` GitHub Action has published the `gh-pages` branch, add this store URL in ZimaOS App Store settings:
 
 ```text
-https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages
+https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages/store.json
 ```
+
+## Apps
+
+| App | Version | Category | Architectures | Description | Source |
+|---|---|---|---|---|---|
+| [HolyArrs](Apps/HolyArrs) | `1.4.5` | Media | `amd64`, `arm64` | All-in-one self-hosted app for shows, movies, music, and downloads | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) |
 
 ## Repository Structure
 
