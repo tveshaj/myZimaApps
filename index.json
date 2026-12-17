@@ -1,7 +1,29 @@
 {
   "version": 2,
-  "updated_at": "2026-12-17T20:49:39Z",
-  "app_count": 0,
+  "updated_at": "2026-12-17T20:55:52Z",
+  "app_count": 1,
   "base_url": "https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages",
-  "apps": []
+  "apps": [
+    {
+      "id": "com.holyarrs.app",
+      "title": "HolyArrs",
+      "tagline": "One self-hosted app for shows, movies, music, and downloads",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "tveshaj",
+      "developer": "CoderLuii",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.holyarrs.app/assets/icon.svg",
+      "thumbnail": "/apps/com.holyarrs.app/assets/screenshot-1.webp",
+      "compose_url": "/apps/com.holyarrs.app/docker-compose.yml",
+      "meta_url": "/apps/com.holyarrs.app/meta.json",
+      "content_hash": "e2861fca",
+      "version": "1.4.5"
+    }
+  ]
 }

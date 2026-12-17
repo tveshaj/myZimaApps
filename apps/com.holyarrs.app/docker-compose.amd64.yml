@@ -1,0 +1,44 @@
+name: holyarrs
+
+services:
+  holyarrs:
+    image: holyarrs/holyarrs:1.4.5@sha256:ada26b2e0c390b478b259e99c804015b601fdddd521ed1c689d2f99012617550
+    container_name: holyarrs
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/Movies
+        target: /movies
+      - type: bind
+        source: /DATA/Media/TV Shows
+        target: /tv
+      - type: bind
+        source: /DATA/Media/Music
+        target: /music
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+    ports:
+      - target: 6262
+        published: "6262"
+        protocol: tcp
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+x-casaos:
+  id: com.holyarrs.app
+  main: holyarrs
+  index: /
+  port_map: "6262"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages/apps/com.holyarrs.app/assets/icon.svg
+  title:
+    en_US: HolyArrs
+  version: "1.4.5"

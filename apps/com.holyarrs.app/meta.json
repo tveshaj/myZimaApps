@@ -1,0 +1,92 @@
+{
+  "thumbnail": "/apps/com.holyarrs.app/assets/screenshot-1.webp",
+  "screenshot_link": [
+    "/apps/com.holyarrs.app/assets/screenshot-1.webp"
+  ],
+  "tagline": "One self-hosted app for shows, movies, music, and downloads",
+  "description": "HolyArrs replaces Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, and Overseerr with a single lightweight app. Browse like a streaming app, request titles, search indexers, and manage downloads in one place.",
+  "category": "Media",
+  "author": "tveshaj",
+  "developer": "CoderLuii",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "project_url": "https://holyarrs.com",
+  "repo": "https://github.com/HolyArrs/HolyArrs",
+  "tips": {
+    "before_install": "Open the web UI after installation to create your owner account and configure your media folders, downloader, and indexers."
+  },
+  "envs": [
+    {
+      "container": "PUID",
+      "description": {
+        "en_US": "User ID for file permissions"
+      }
+    },
+    {
+      "container": "PGID",
+      "description": {
+        "en_US": "Group ID for file permissions"
+      }
+    },
+    {
+      "container": "TZ",
+      "description": {
+        "en_US": "Timezone (e.g. America/New_York or Asia/Kolkata)"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "container": "/config",
+      "description": {
+        "en_US": "HolyArrs configuration and database directory"
+      }
+    },
+    {
+      "container": "/movies",
+      "description": {
+        "en_US": "Movies library folder"
+      }
+    },
+    {
+      "container": "/tv",
+      "description": {
+        "en_US": "TV shows library folder"
+      }
+    },
+    {
+      "container": "/music",
+      "description": {
+        "en_US": "Music library folder"
+      }
+    },
+    {
+      "container": "/downloads",
+      "description": {
+        "en_US": "Downloads folder shared with your download client"
+      }
+    }
+  ],
+  "ports": [
+    {
+      "container": "6262",
+      "description": {
+        "en_US": "HolyArrs Web UI port"
+      }
+    }
+  ],
+  "title": "HolyArrs",
+  "base_url": "https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages",
+  "id": "com.holyarrs.app",
+  "version": "1.4.5",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 19409049,
+    "arm64": 18181198
+  }
+}
