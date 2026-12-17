@@ -1,0 +1,35 @@
+# myZimaApps
+
+Personal ZimaOS v2-compatible Docker App Store for keeping self-hosted apps up to date, customized with personal defaults, and easily portable across ZimaOS reinstalls.
+
+## Adding This Store to ZimaOS
+
+Once the `Release Store` GitHub Action has published the `gh-pages` branch, add this store URL in ZimaOS App Store settings:
+
+```text
+https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages
+```
+
+## Repository Structure
+
+```text
+myZimaApps/
+├── Apps/
+│   └── <AppName>/
+│       ├── docker-compose.yml   # Standard Docker Compose + x-casaos metadata
+│       ├── icon.svg             # App icon (or icon.png)
+│       ├── thumbnail.png        # Optional store card thumbnail
+│       └── screenshot-1.png     # Optional screenshots
+├── store-config.json            # Store identity & metadata
+├── supported-languages.json     # Supported locales (en_US)
+└── .github/workflows/
+    ├── validate.yml             # PR validation using IceWhaleTech/build-appstore-action
+    └── release.yml              # Builds dist/ and publishes to gh-pages on push to main
+```
+
+## Adding an App
+
+1. Create a folder under `Apps/<AppName>/`.
+2. Add `docker-compose.yml` with a top-level `name`, `services`, and `x-casaos` block (`id`, `main`, `index`, `port_map`, `icon`, `title`, `category`, etc.).
+3. Add `icon.svg` (or `icon.png`) and optional `thumbnail.png` / `screenshot-*.png`.
+4. Commit and push to `main` — GitHub Actions automatically builds `dist/` and deploys to `gh-pages`.

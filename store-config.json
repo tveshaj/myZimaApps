@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "store_id": "tveshaj-myzimaapps",
+  "name": {
+    "en_US": "myZimaApps"
+  },
+  "description": {
+    "en_US": "Personal curated and up-to-date self-hosted Docker app store for ZimaOS"
+  },
+  "maintainer": "tveshaj",
+  "url": "https://github.com/tveshaj/myZimaApps"
+}
