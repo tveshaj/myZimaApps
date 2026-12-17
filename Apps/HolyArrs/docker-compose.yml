@@ -1,0 +1,93 @@
+name: holyarrs
+
+services:
+  holyarrs:
+    image: holyarrs/holyarrs:1.4.5
+    container_name: holyarrs
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/Media/Movies
+        target: /movies
+      - type: bind
+        source: /DATA/Media/TV Shows
+        target: /tv
+      - type: bind
+        source: /DATA/Media/Music
+        target: /music
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+    ports:
+      - target: 6262
+        published: "6262"
+        protocol: tcp
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+x-casaos:
+  id: holyarrs
+  main: holyarrs
+  index: /
+  port_map: "6262"
+  scheme: http
+  icon: icon.svg
+  thumbnail: screenshot-1.webp
+  screenshot_link:
+    - screenshot-1.webp
+  title:
+    en_US: HolyArrs
+  tagline:
+    en_US: One self-hosted app for shows, movies, music, and downloads
+  description:
+    en_US: HolyArrs replaces Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, and Overseerr with a single lightweight app. Browse like a streaming app, request titles, search indexers, and manage downloads in one place.
+  category: Media
+  author: tveshaj
+  developer: CoderLuii
+  architectures:
+    - amd64
+    - arm64
+    - armv7
+  version: "1.4.5"
+  project_url: https://holyarrs.com
+  repo: https://github.com/HolyArrs/HolyArrs
+  tips:
+    before_install:
+      en_US: Open the web UI after installation to create your owner account and configure your media folders, downloader, and indexers.
+  envs:
+    - container: PUID
+      description:
+        en_US: User ID for file permissions
+    - container: PGID
+      description:
+        en_US: Group ID for file permissions
+    - container: TZ
+      description:
+        en_US: Timezone (e.g. America/New_York or Asia/Kolkata)
+  volumes:
+    - container: /config
+      description:
+        en_US: HolyArrs configuration and database directory
+    - container: /movies
+      description:
+        en_US: Movies library folder
+    - container: /tv
+      description:
+        en_US: TV shows library folder
+    - container: /music
+      description:
+        en_US: Music library folder
+    - container: /downloads
+      description:
+        en_US: Downloads folder shared with your download client
+  ports:
+    - container: "6262"
+      description:
+        en_US: HolyArrs Web UI port
