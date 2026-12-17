@@ -54,7 +54,6 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-    - armv7
   version: "1.4.5"
   project_url: https://holyarrs.com
   repo: https://github.com/HolyArrs/HolyArrs
