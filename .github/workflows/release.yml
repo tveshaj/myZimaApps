@@ -35,3 +35,9 @@ jobs:
           publish_branch: gh-pages
           publish_dir: ./dist
           enable_jekyll: false
+
+      - name: Purge jsDelivr cache
+        run: |
+          for file in index.json store.json metadata.tar.gz metadata.sha256; do
+            curl -sfL "https://purge.jsdelivr.net/gh/${{ github.repository }}@gh-pages/${file}" || true
+          done
