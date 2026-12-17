@@ -33,7 +33,7 @@ services:
       com.centurylinklabs.watchtower.enable: "true"
 
 x-casaos:
-  id: holyarrs
+  id: com.holyarrs.app
   main: holyarrs
   index: /
   port_map: "6262"
