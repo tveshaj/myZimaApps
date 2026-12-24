@@ -1,9 +1,30 @@
 {
   "version": 2,
-  "updated_at": "2026-12-24T12:28:48Z",
-  "app_count": 1,
+  "updated_at": "2026-12-24T12:37:55Z",
+  "app_count": 2,
   "base_url": "https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages",
   "apps": [
+    {
+      "id": "com.google.antigravity.zimaos",
+      "title": "Antigravity 2.0",
+      "tagline": "Google Antigravity 2.0 Linux Desktop accessible in your browser",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "tveshaj",
+      "developer": "Google",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.google.antigravity.zimaos/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.google.antigravity.zimaos/docker-compose.yml",
+      "meta_url": "/apps/com.google.antigravity.zimaos/meta.json",
+      "content_hash": "1d54e598",
+      "version": "2.43.1"
+    },
     {
       "id": "com.holyarrs.app",
       "title": "HolyArrs",

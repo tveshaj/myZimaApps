@@ -1,0 +1,41 @@
+name: antigravity
+
+services:
+  antigravity:
+    image: ghcr.io/tveshaj/antigravity-zimaos:2.43.1@sha256:c6b53bd53c9bcd419b542508d0506eae9e1244875fd3ed9e652f7f9ee3bdc5e2
+    container_name: antigravity
+    shm_size: 1gb
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=$TZ
+      - CUSTOM_USER=
+      - PASSWORD=
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA
+        target: /workspace
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+      - target: 3001
+        published: "3001"
+        protocol: tcp
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+x-casaos:
+  id: com.google.antigravity.zimaos
+  main: antigravity
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages/apps/com.google.antigravity.zimaos/assets/icon.svg
+  title:
+    en_US: Antigravity 2.0
+  version: "2.43.1"

@@ -1,1 +1,2 @@
+ghcr.io/tveshaj/antigravity-zimaos:2.43.1 sha256:c6b53bd53c9bcd419b542508d0506eae9e1244875fd3ed9e652f7f9ee3bdc5e2
 holyarrs/holyarrs:1.4.5 sha256:ada26b2e0c390b478b259e99c804015b601fdddd521ed1c689d2f99012617550

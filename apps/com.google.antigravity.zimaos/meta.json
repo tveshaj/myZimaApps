@@ -1,0 +1,88 @@
+{
+  "tagline": "Google Antigravity 2.0 Linux Desktop accessible in your browser",
+  "description": "Run Google Antigravity 2.0 (antigravity-app) inside a browser-streamed Linux desktop container on ZimaOS. Sign in with your Google account, orchestrate agents, and work directly on your NAS files under /workspace.",
+  "category": "Developer",
+  "author": "tveshaj",
+  "developer": "Google",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "project_url": "https://antigravity.google",
+  "repo": "https://github.com/tveshaj/myZimaApps",
+  "tips": {
+    "before_install": "Antigravity 2.0 launches automatically inside the browser desktop on port 3000. Optionally set CUSTOM_USER and PASSWORD to protect the web UI, and open /workspace inside Antigravity to access your ZimaOS /DATA folder."
+  },
+  "envs": [
+    {
+      "container": "PUID",
+      "description": {
+        "en_US": "User ID for file permissions"
+      }
+    },
+    {
+      "container": "PGID",
+      "description": {
+        "en_US": "Group ID for file permissions"
+      }
+    },
+    {
+      "container": "TZ",
+      "description": {
+        "en_US": "Timezone (e.g. Asia/Kolkata or America/New_York)"
+      }
+    },
+    {
+      "container": "CUSTOM_USER",
+      "description": {
+        "en_US": "Optional HTTP Basic Auth username for the web desktop"
+      }
+    },
+    {
+      "container": "PASSWORD",
+      "description": {
+        "en_US": "Optional HTTP Basic Auth password for the web desktop"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "container": "/config",
+      "description": {
+        "en_US": "Persistent home directory (Google login, settings, plugins, and conversations)"
+      }
+    },
+    {
+      "container": "/workspace",
+      "description": {
+        "en_US": "Host /DATA directory mounted for agent workspaces"
+      }
+    }
+  ],
+  "ports": [
+    {
+      "container": "3000",
+      "description": {
+        "en_US": "Web Desktop HTTP UI port"
+      }
+    },
+    {
+      "container": "3001",
+      "description": {
+        "en_US": "Web Desktop HTTPS UI port"
+      }
+    }
+  ],
+  "title": "Antigravity 2.0",
+  "base_url": "https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages",
+  "id": "com.google.antigravity.zimaos",
+  "version": "2.43.1",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1165702689,
+    "arm64": 1137679040
+  }
+}
