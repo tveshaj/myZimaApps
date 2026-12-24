@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Antigravity 2.0
+Comment=Google Antigravity Agentic Desktop Application
+Exec=/usr/local/bin/launch-antigravity.sh
+Terminal=false
+Categories=Development;IDE;
+StartupNotify=true
