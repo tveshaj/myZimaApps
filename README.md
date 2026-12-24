@@ -15,6 +15,7 @@ https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages/store.json
 | App | Version | Category | Architectures | Description | Source |
 |---|---|---|---|---|---|
 | [HolyArrs](Apps/HolyArrs) | `1.4.5` | Media | `amd64`, `arm64` | All-in-one self-hosted app for shows, movies, music, and downloads | [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs) |
+| [Antigravity 2.0](Apps/Antigravity) | `2.43.1` | Developer | `amd64`, `arm64` | Google Antigravity 2.0 Linux desktop streamed to your browser | [antigravity.google](https://antigravity.google) |
 
 ## Repository Structure
 
