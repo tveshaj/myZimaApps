@@ -1,4 +1,4 @@
-FROM lscr.io/linuxserver/webtop:debian-xfce
+FROM ghcr.io/linuxserver/webtop:debian-xfce
 
 LABEL org.opencontainers.image.source="https://github.com/tveshaj/myZimaApps"
 LABEL org.opencontainers.image.description="Google Antigravity 2.0 Linux Desktop in a browser-accessible ZimaOS container"
