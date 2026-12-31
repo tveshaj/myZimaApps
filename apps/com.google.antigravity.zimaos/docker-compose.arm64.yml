@@ -2,7 +2,7 @@ name: antigravity
 
 services:
   antigravity:
-    image: ghcr.io/tveshaj/antigravity-zimaos:2.43.1@sha256:5adc045307b1cea4eebfb18d6cb3bdfdd3e299984457fad264173dbec7a14cdc
+    image: ghcr.io/tveshaj/antigravity-zimaos:2.43.1@sha256:e290bc4d9fd38a88568154954faddc19c2d76d6428a7b06ec2807918fe7d5ba1
     container_name: antigravity
     shm_size: 1gb
     environment:
@@ -33,8 +33,8 @@ x-casaos:
   id: com.google.antigravity.zimaos
   main: antigravity
   index: /
-  port_map: "3000"
-  scheme: http
+  port_map: "3001"
+  scheme: https
   icon: https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages/apps/com.google.antigravity.zimaos/assets/icon.svg
   title:
     en_US: Antigravity 2.0

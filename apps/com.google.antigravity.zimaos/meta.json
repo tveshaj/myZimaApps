@@ -11,7 +11,7 @@
   "project_url": "https://antigravity.google",
   "repo": "https://github.com/tveshaj/myZimaApps",
   "tips": {
-    "before_install": "Antigravity 2.0 launches automatically inside the browser desktop on port 3000. Optionally set CUSTOM_USER and PASSWORD to protect the web UI, and open /workspace inside Antigravity to access your ZimaOS /DATA folder."
+    "before_install": "Antigravity 2.0 launches automatically inside the browser desktop over HTTPS (port 3001). Accept the self-signed certificate warning on first open. Optionally set CUSTOM_USER and PASSWORD to protect the web UI, and open /workspace inside Antigravity to access your ZimaOS /DATA folder."
   },
   "envs": [
     {
@@ -82,7 +82,7 @@
   ],
   "min_memory": 0,
   "min_image_size": {
-    "amd64": 1165702689,
-    "arm64": 1137679040
+    "amd64": 1165708151,
+    "arm64": 1137679514
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T11:07:32Z",
+  "updated_at": "2026-12-31T08:31:48Z",
   "app_count": 2,
   "base_url": "https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages",
   "apps": [
@@ -22,7 +22,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.google.antigravity.zimaos/docker-compose.yml",
       "meta_url": "/apps/com.google.antigravity.zimaos/meta.json",
-      "content_hash": "1d54e598",
+      "content_hash": "8ce7a585",
       "version": "2.43.1"
     },
     {
