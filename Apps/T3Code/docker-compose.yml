@@ -1,0 +1,88 @@
+name: t3code
+
+services:
+  t3code:
+    image: dizys/t3code-docker:0.33
+    container_name: t3code
+    shm_size: 1gb
+    stop_grace_period: 45s
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/home
+        target: /home/t3
+      - type: bind
+        source: /DATA/AppData/$AppID/services
+        target: /var/lib/t3code/services
+      - type: bind
+        source: /DATA
+        target: /workspace
+    ports:
+      - target: 3773
+        published: "3773"
+        protocol: tcp
+      - target: 3774
+        published: "3774"
+        protocol: tcp
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+x-casaos:
+  id: gg.ping.t3code
+  main: t3code
+  index: /
+  port_map: "3773"
+  scheme: http
+  icon: icon.png
+  thumbnail: screenshot-1.png
+  screenshot_link:
+    - screenshot-1.png
+  title:
+    en_US: T3 Code
+  tagline:
+    en_US: Web control plane for local AI coding agents
+  description:
+    en_US: T3 Code is an open-source control surface for AI coding agents (Claude Code, Codex, OpenCode). Open it directly in your browser on port 3773, and use the built-in setup panel on port 3774 to pair devices, sign in agents, or connect an AI gateway.
+  category: Developer
+  author: tveshaj
+  developer: pingdotgg
+  architectures:
+    - amd64
+    - arm64
+  version: "0.33"
+  project_url: https://github.com/pingdotgg/t3code
+  repo: https://github.com/dizys/t3code-docker
+  tips:
+    before_install:
+      en_US: On first start, check the container logs for your setup key, then open port 3774 in your browser to pair your device and sign in agents. Once paired, open T3 Code on port 3773.
+  envs:
+    - container: PUID
+      description:
+        en_US: User ID for file permissions
+    - container: PGID
+      description:
+        en_US: Group ID for file permissions
+    - container: TZ
+      description:
+        en_US: Timezone (e.g. Asia/Kolkata or America/New_York)
+  volumes:
+    - container: /home/t3
+      description:
+        en_US: Persistent T3 Code state, agent sign-ins, and toolchains
+    - container: /var/lib/t3code/services
+      description:
+        en_US: Optional service data and identities
+    - container: /workspace
+      description:
+        en_US: Host /DATA directory mounted for project workspaces
+  ports:
+    - container: "3773"
+      description:
+        en_US: T3 Code Web UI port
+    - container: "3774"
+      description:
+        en_US: T3 Code Setup & Pairing Web Panel port
