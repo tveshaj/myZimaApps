@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-31T08:31:48Z",
-  "app_count": 2,
+  "updated_at": "2027-01-02T16:08:48Z",
+  "app_count": 3,
   "base_url": "https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages",
   "apps": [
     {
@@ -45,6 +45,26 @@
       "meta_url": "/apps/com.holyarrs.app/meta.json",
       "content_hash": "e2861fca",
       "version": "1.4.5"
+    },
+    {
+      "id": "gg.ping.t3code",
+      "title": "T3 Code",
+      "tagline": "Web control plane for local AI coding agents",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "tveshaj",
+      "developer": "pingdotgg",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/gg.ping.t3code/assets/icon.png",
+      "thumbnail": "/apps/gg.ping.t3code/assets/screenshot-1.webp",
+      "compose_url": "/apps/gg.ping.t3code/docker-compose.yml",
+      "meta_url": "/apps/gg.ping.t3code/meta.json",
+      "content_hash": "03762262"
     }
   ]
 }

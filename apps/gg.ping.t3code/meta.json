@@ -1,0 +1,86 @@
+{
+  "thumbnail": "/apps/gg.ping.t3code/assets/screenshot-1.webp",
+  "screenshot_link": [
+    "/apps/gg.ping.t3code/assets/screenshot-1.webp"
+  ],
+  "tagline": "Web control plane for local AI coding agents",
+  "description": "T3 Code is an open-source control surface for AI coding agents (Claude Code, Codex, OpenCode). Open it directly in your browser on port 3773, and use the built-in setup panel on port 3774 to pair devices, sign in agents, or connect an AI gateway.",
+  "category": "Developer",
+  "author": "tveshaj",
+  "developer": "pingdotgg",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "project_url": "https://github.com/pingdotgg/t3code",
+  "repo": "https://github.com/dizys/t3code-docker",
+  "tips": {
+    "before_install": "On first start, check the container logs for your setup key, then open port 3774 in your browser to pair your device and sign in agents. Once paired, open T3 Code on port 3773."
+  },
+  "envs": [
+    {
+      "container": "PUID",
+      "description": {
+        "en_US": "User ID for file permissions"
+      }
+    },
+    {
+      "container": "PGID",
+      "description": {
+        "en_US": "Group ID for file permissions"
+      }
+    },
+    {
+      "container": "TZ",
+      "description": {
+        "en_US": "Timezone (e.g. Asia/Kolkata or America/New_York)"
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "container": "/home/t3",
+      "description": {
+        "en_US": "Persistent T3 Code state, agent sign-ins, and toolchains"
+      }
+    },
+    {
+      "container": "/var/lib/t3code/services",
+      "description": {
+        "en_US": "Optional service data and identities"
+      }
+    },
+    {
+      "container": "/workspace",
+      "description": {
+        "en_US": "Host /DATA directory mounted for project workspaces"
+      }
+    }
+  ],
+  "ports": [
+    {
+      "container": "3773",
+      "description": {
+        "en_US": "T3 Code Web UI port"
+      }
+    },
+    {
+      "container": "3774",
+      "description": {
+        "en_US": "T3 Code Setup & Pairing Web Panel port"
+      }
+    }
+  ],
+  "title": "T3 Code",
+  "base_url": "https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages",
+  "id": "gg.ping.t3code",
+  "version": "0.33",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1146763472,
+    "arm64": 1119786906
+  }
+}

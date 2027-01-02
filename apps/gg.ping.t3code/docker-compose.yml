@@ -1,0 +1,43 @@
+name: t3code
+
+services:
+  t3code:
+    image: dizys/t3code-docker:0.33
+    container_name: t3code
+    shm_size: 1gb
+    stop_grace_period: 45s
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=$TZ
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/home
+        target: /home/t3
+      - type: bind
+        source: /DATA/AppData/$AppID/services
+        target: /var/lib/t3code/services
+      - type: bind
+        source: /DATA
+        target: /workspace
+    ports:
+      - target: 3773
+        published: "3773"
+        protocol: tcp
+      - target: 3774
+        published: "3774"
+        protocol: tcp
+    restart: unless-stopped
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+x-casaos:
+  id: gg.ping.t3code
+  main: t3code
+  index: /
+  port_map: "3773"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/tveshaj/myZimaApps@gh-pages/apps/gg.ping.t3code/assets/icon.png
+  title:
+    en_US: T3 Code
+  version: "0.33"
